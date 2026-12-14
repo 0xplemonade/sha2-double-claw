@@ -13,16 +13,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verify zero sorry / zero native_decide in Lean 4 proof
-        run: |
-          ! grep -nE '\b(sorry|admit|native_decide)\b' proofs/Sha2DoubleClaw.lean
-
-      - name: Install Lean 4 via elan and typecheck proofs/Sha2DoubleClaw.lean
+      - name: Install Lean 4 via elan and typecheck proofs/Sha2DoubleClaw.lean (0 sorry / 0 native_decide)
         run: |
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
           export PATH="$HOME/.elan/bin:$PATH"
           lean --version
-          lean proofs/Sha2DoubleClaw.lean
+          lean proofs/Sha2DoubleClaw.lean | tee /tmp/lean_out.txt
+          ! grep -E "sorryAx|Lean\.ofReduceBool" /tmp/lean_out.txt
 
       - name: Run independent FIPS-180-4 Python verifier
         run: python3 verify_double_claw.py

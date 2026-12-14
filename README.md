@@ -61,10 +61,15 @@ python3 verify_double_claw.py
 
 ## Related Repositories
 
-- **[`0xplemonade/shaman`](https://github.com/0xplemonade/shaman)** — Exact 4-bit pair-domain ARX/SHA-256 & BLAKE3 IPASIR-UP SAT solver, `shamagic` / `shamagic-rs`, `trail-rs`, and CUDA 4-bitplane GPU propagator.
+- **[`0xplemonade/shaman`](https://github.com/0xplemonade/shaman)** — Exact 4-bit pair-domain ARX/SHA-256, BLAKE3 & Keccak IPASIR-UP SAT toolkit, `shamagic` / `shamagic-rs`, `trail-rs`, and CUDA `gpu/` propagator & schedule blaster.
+- **[`0xplemonade/hash-collision-solvers`](https://github.com/0xplemonade/hash-collision-solvers)** — Standalone C99/C++20 collision solvers for 5-round & 6-round SHA3-256 and 255-bit Pallas Poseidon-Orchard.
 - **[`0xplemonade/hash-trail-atlas`](https://github.com/0xplemonade/hash-trail-atlas)** — Verified SHA-256 (`R=16..39`, `R=41..64`) & BLAKE3 (`R=1..3`) differential schedule, trail, and witness atlas.
 - **[`0xplemonade/hash-collision-frontier`](https://github.com/0xplemonade/hash-collision-frontier)** — Our merged Lean 4 proof fork (`17` zero-`sorry` modules on SHA-256, BLAKE3, SHA3/Keccak $\chi_5$, Poseidon-Orchard, and solver soundness).
 - **[`0xplemonade/poseidon-orchard-claw-barriers`](https://github.com/0xplemonade/poseidon-orchard-claw-barriers)** — Lean 4 claw impossibility proofs and empirical X-ray on Zcash Orchard Poseidon.
+
+## Authorship & AI Collaboration
+
+I am a software engineer, not a mathematician — most of the mathematical derivations, Lean 4 proofs, and verification code in this repository were developed in collaboration with AI models (**Gemini Neon**, **ChatGPT Sol / Astra**, and **Claude Opus / Fable**), with all 9 theorems machine-checked in Lean 4 (`0 sorry`) and independently replayed against FIPS-180-4.
 
 ## Citing & Giving Credit
 

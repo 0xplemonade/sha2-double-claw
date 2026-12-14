@@ -1,6 +1,9 @@
 # sha2-double-claw
 
-Machine-checked Lean 4 formalization and independent FIPS-180-4 verifier for the **SHA-2 Double-Claw + Neutral `E[5..7]` Absorption** standard-IV lifting mechanism — discovered and validated alongside the **[`shaman`](https://github.com/0xplemonade/shaman)** 4-bit pair-domain SAT solver.
+Machine-checked Lean 4 formalization and independent FIPS-180-4 verifier for the **SHA-2 Double-Claw + Neutral `E[5..7]` Absorption** standard-IV lifting mechanism.
+
+> **How We Found It — Built Directly Out of [`0xplemonade/shaman`](https://github.com/0xplemonade/shaman):**
+> **`shaman` is the main reason we discovered the Double-Claw.** Because `shaman`'s exact 4-bit pair-domain propagator, assumption-core refutation (`--assume`), and rapid semi-free-start (SFS) core search let us test prefix-freedom and carry-absorption hypotheses in seconds rather than hours, we were able to isolate the exact `E[5..7]` neutral-absorption and `A[0]`-free step-rewinding degrees of freedom on step-reduced SHA-256, verify them empirically on live cores, and then prove them symbolically for all bit widths `w` in Lean 4.
 
 ---
 

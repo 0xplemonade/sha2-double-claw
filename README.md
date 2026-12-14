@@ -58,8 +58,12 @@ python3 verify_double_claw.py
 
 ## Related Repositories
 
-- **[`0xplemonade/shaman`](https://github.com/0xplemonade/shaman)** — Exact 4-bit pair-domain ARX/SHA-256 IPASIR-UP SAT solver, `pairspec`, `prune_firststep`, `trail-rs`, and CUDA 4-bitplane GPU propagator.
+- **[`0xplemonade/shaman`](https://github.com/0xplemonade/shaman)** — Exact 4-bit pair-domain ARX/SHA-256 IPASIR-UP SAT solver, `shamagic` auto-CNF compiler, `trail-rs`, and CUDA 4-bitplane GPU propagator.
 - **[`0xplemonade/poseidon-orchard-claw-barriers`](https://github.com/0xplemonade/poseidon-orchard-claw-barriers)** — Lean 4 claw impossibility proofs and empirical X-ray on Zcash Orchard Poseidon.
+
+## Acknowledgments
+
+Built and formally checked with **Lean 4** (zero external dependencies, zero `sorry`) alongside SHA-256 collision research using **CaDiCaL**, **Kissat**, **Z3**, and [`shaman`](https://github.com/0xplemonade/shaman).
 
 ## License
 

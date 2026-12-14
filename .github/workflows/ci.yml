@@ -1,0 +1,28 @@
+name: Verify Lean 4 & FIPS-180-4
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Verify Lean 4 (0 sorry) & FIPS-180-4 Double-Claw Script
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify zero sorry / zero native_decide in Lean 4 proof
+        run: |
+          ! grep -nE '\b(sorry|admit|native_decide)\b' proofs/Sha2DoubleClaw.lean
+
+      - name: Install Lean 4 via elan and typecheck proofs/Sha2DoubleClaw.lean
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lean proofs/Sha2DoubleClaw.lean
+
+      - name: Run independent FIPS-180-4 Python verifier
+        run: python3 verify_double_claw.py
